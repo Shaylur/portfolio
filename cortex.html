@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cortex: AI-Driven Visual Analytics — Shayla Merrill</title>
+<meta name="description" content="Case study: redesigning Cortex’s data-heavy social analytics reports into actionable AI recommendations.">
+<meta property="og:title" content="Cortex: AI-Driven Visual Analytics — Shayla Merrill">
+<meta property="og:description" content="Case study: redesigning Cortex’s data-heavy social analytics reports into actionable AI recommendations.">
+<meta property="og:image" content="images/cortex-hero.png">
+<link rel="icon" href="images/doodle-bee.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;family=Public+Sans:wght@500;600;700&amp;family=Caveat:wght@700&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body class="case-study">
+<a class="skip-link" href="#main">Skip to content</a>
+<div style="width: 100%; box-sizing: border-box; background-color: #F1ECE2; background-image: url(images/paper-texture.webp); background-repeat: repeat; background-size: 200px 200px; background-attachment: fixed; color: #1A1918; font-family: 'Newsreader', Georgia, serif; font-size: 19px; line-height: 1.65">
+
+
+
+<!-- STICKY: case study label + contents -->
+<div class="cs-bar" style="position: sticky; top: 0; z-index: 10; background: #FFFFFF; border-bottom: 1px solid rgba(26,25,24,0.2); display: flex; align-items: center; justify-content: space-between; flex-direction: column"><div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 18px; width: 100%; padding-top: 18px; max-width: 1352px; box-sizing: border-box; padding-left: clamp(20px, 5vw, 56px); padding-right: clamp(20px, 5vw, 56px)">
+<a href="index.html" style="font-family: 'Instrument Serif', serif; font-weight: 700; font-size: 34px; line-height: 1; color: #1A1918; text-decoration: none">Shayla M.</a>
+<button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path class="i-open" d="M3 7h18M3 12h18M3 17h18"/><path class="i-close" d="M6 6l12 12M18 6L6 18"/></svg></button><nav aria-label="Main" id="site-nav" class="site-nav" style="display: flex; flex-wrap: wrap; align-items: center; gap: 2px; margin: 0 -14px; font-family: 'Public Sans', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase">
+<a href="index.html" aria-current="page" style="padding: 0 14px; min-height: 44px; display: inline-flex; align-items: center; color: #1A1918; text-decoration: underline; text-underline-offset: 6px">Work</a>
+<a href="#about" style="padding: 0 14px; min-height: 44px; display: inline-flex; align-items: center; color: #1A1918; text-decoration: none">About</a>
+<a href="resume.pdf" style="padding: 0 14px; min-height: 44px; display: inline-flex; align-items: center; color: #1A1918; text-decoration: none">Resume</a>
+<a href="https://www.linkedin.com/in/shaylamerrill/" target="_blank" rel="noopener" aria-label="LinkedIn" style="margin-left: 18px; width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; color: #1A1918"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M4.00098 3H20.001C20.5533 3 21.001 3.44772 21.001 4V20C21.001 20.5523 20.5533 21 20.001 21H4.00098C3.44869 21 3.00098 20.5523 3.00098 20V4C3.00098 3.44772 3.44869 3 4.00098 3ZM5.00098 5V19H19.001V5H5.00098ZM7.50098 9C6.67255 9 6.00098 8.32843 6.00098 7.5C6.00098 6.67157 6.67255 6 7.50098 6C8.3294 6 9.00098 6.67157 9.00098 7.5C9.00098 8.32843 8.3294 9 7.50098 9ZM6.50098 10H8.50098V17.5H6.50098V10ZM12.001 10.4295C12.5854 9.86534 13.2665 9.5 14.001 9.5C16.072 9.5 17.501 11.1789 17.501 13.25V17.5H15.501V13.25C15.501 12.2835 14.7175 11.5 13.751 11.5C12.7845 11.5 12.001 12.2835 12.001 13.25V17.5H10.001V10H12.001V10.4295Z"></path></svg></a>
+<a href="mailto:shaylamerrill@outlook.com?subject=Portfolio%20Contact" aria-label="Email Shayla" style="width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; color: #1A1918"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3ZM20 7.23792L12.0718 14.338L4 7.21594V19H20V7.23792ZM4.51146 5L12.0619 11.662L19.501 5H4.51146Z"></path></svg></a>
+</nav>
+</div><div style="max-width: 1352px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 56px); display: flex; flex-wrap: wrap; gap: 0 32px; align-items: center; width: 100%; box-sizing: border-box; justify-content: space-between"><div style="display: flex; justify-content: space-between; padding: 12px 0 4px; font-family: 'Public Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: capitalize; color: #6b3a1e; align-items: center; padding-bottom: 12px"><span style="text-transform: uppercase">AI-DRIVEN VISUAL ANALYTICS / CASE STUDY</span></div><nav aria-label="Case study contents" class="cs-toc"><ol style="margin: 0; padding: 0 0 4px; list-style: none; display: flex; flex-wrap: wrap; gap: 0 32px; padding-bottom: 0px"><li><a href="#intro" style="display: inline-flex; gap: 8px; align-items: baseline; min-height: 44px; padding: 10px 0; box-sizing: border-box; color: #1A1918; text-decoration: none"><span style="font-family: 'Public Sans', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; color: #5E5850">01</span><span style="font-family: 'Instrument Serif', serif; font-size: 21px; line-height: 1.2">Introduction</span></a></li><li><a href="#problem" style="display: inline-flex; gap: 8px; align-items: baseline; min-height: 44px; padding: 10px 0; box-sizing: border-box; color: #1A1918; text-decoration: none"><span style="font-family: &quot;Public Sans&quot;, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; color: rgb(94, 88, 80)">02</span><span style="font-family: &quot;Instrument Serif&quot;, serif; font-size: 21px; line-height: 1.2">Problem</span></a></li><li><a href="#discovery" style="display: inline-flex; gap: 8px; align-items: baseline; min-height: 44px; padding: 10px 0; box-sizing: border-box; color: #1A1918; text-decoration: none"><span style="font-family: 'Public Sans', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; color: #5E5850">03</span><span style="font-family: 'Instrument Serif', serif; font-size: 21px; line-height: 1.2">Discovery</span></a></li><li><a href="#solution" style="display: inline-flex; gap: 8px; align-items: baseline; min-height: 44px; padding: 10px 0; box-sizing: border-box; color: #1A1918; text-decoration: none"><span style="font-family: 'Public Sans', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; color: #5E5850">04</span><span style="font-family: 'Instrument Serif', serif; font-size: 21px; line-height: 1.2">Solutions</span></a></li><li><a href="#outcomes" style="display: inline-flex; gap: 8px; align-items: baseline; min-height: 44px; padding: 10px 0; box-sizing: border-box; color: #1A1918; text-decoration: none"><span style="font-family: 'Public Sans', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; color: #5E5850">05</span><span style="font-family: 'Instrument Serif', serif; font-size: 21px; line-height: 1.2">Outcomes</span></a></li></ol></nav></div></div>
+
+<!-- HERO: editorial spread -->
+<main id="main">
+<section style="max-width: 1240px; margin: 0 auto; padding: clamp(40px, 6vw, 88px) clamp(20px, 5vw, 56px) 0; display: flex; flex-wrap: wrap; gap: clamp(40px, 6vw, 88px); align-items: center">
+<div style="flex: 1 1 460px; min-width: 0">
+<p style="margin: 0 0 20px; display: flex; align-items: center; gap: 10px; font-family: 'Public Sans', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #6b3a1e">B2B SAAS / AI ANALYTICS</p>
+<h1 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(80px, 12vw, 168px); line-height: 0.88; letter-spacing: -0.02em">Cortex</h1>
+<p style="margin: 18px 0 0; font-family: 'Instrument Serif', serif; font-style: italic; font-size: clamp(28px, 3.2vw, 42px); line-height: 1.1">AI-Driven Visual Analytics</p>
+<p style="margin: 24px 0 0; max-width: 28em; text-align: justify; width: 80%">Reimagining complex analytics by streamlining how users understand and act on data.</p>
+</div>
+<figure style="flex: 1 1 440px; min-width: 0; margin: 0">
+<img src="images/cortex-hero.png" alt="An Instagram post analyzed by Cortex, with tags marking what helps and hurts engagement, above the Cortex dashboard on a laptop" style="width: 100%; height: auto; display: block">
+<figcaption style="margin-top: 10px; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px"><span style="font-size: 15px; font-style: italic; line-height: 1.5; color: #5E5850; max-width: 22em">Cortex reads every element of a post and scores what helps or hurts audience engagement.</span><span style="display: flex; align-items: flex-start; gap: 2px; flex-shrink: 0"><span style="font-family: 'Caveat', cursive; font-weight: 700; font-size: 24px; line-height: 1.05; color: #6B3A1E; transform: rotate(-4deg); text-align: right; padding-top: 16px">The glasses<br>aren't working!</span><svg aria-hidden="true" width="52" height="52" viewBox="0 0 56 54" fill="none" stroke="#6B3A1E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(-30deg)"><path d="M6 48 C 22 50, 30 40, 24 32 C 18 24, 10 32, 18 38 C 28 44, 44 28, 48 6"></path><path d="M41 12 L48 5 L52 14"></path></svg></span></figcaption>
+</figure>
+<section aria-labelledby="tldr" style="max-width: 1040px; margin: 0 auto; padding: clamp(64px, 8vw, 104px) clamp(20px, 5vw, 56px) 0; margin-bottom: 16px; padding-top: 56px">
+<div style="position: relative; background: #FFFFFF; padding: 12px; box-shadow: 0px 0px 16px 2px #0000001f; transform: rotate(-0.6deg)">
+<div aria-hidden="true" style="position: absolute; top: -14px; left: 40px; width: 130px; height: 30px; background: rgba(242,222,151,0.9); transform: rotate(-4deg); z-index: 1"></div>
+<div aria-hidden="true" style="position: absolute; top: -14px; right: 40px; width: 110px; height: 30px; background: rgba(242,222,151,0.9); transform: rotate(5deg); z-index: 1"></div>
+<div style="border: 1px solid #000000; padding: clamp(28px, 4vw, 52px); display: flex; flex-direction: column; justify-content: center; align-items: center">
+<h2 id="tldr" style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(40px, 5vw, 68px); line-height: 1.05; width: 100%; max-width: 760px">Summary</h2>
+<p style="margin: 16px 0 0; width: 100%; max-width: 760px; text-align: justify">Cortex uses AI to help marketers and creatives analyze trends and improve social post engagement. Its reports were packed with insights, but users couldn't tell what to do with them. I led research with 9 users, then designed <mark style="background: linear-gradient(transparent 14%, #F2E6B3 14%, #F2E6B3 90%, transparent 90%); color: inherit; padding: 0 2px">AI recommendations</mark>: simple "swap this for that" suggestions backed by real engagement data.</p>
+<p style="margin: 16px 0 0; width: 100%; max-width: 760px; text-align: justify">Across two four-month phases, I took the feature from research to release. Phase 1 shipped the MVP: an admin flow for building swaps, a recommendations view inside each report, and emails that brought users back. Phase 2 made it faster and safer for our internal team, with merge fields that fill in the data automatically and recommendations that stay hidden until someone reviews them. The result: <mark style="background: linear-gradient(transparent 14%, #F2E6B3 14%, #F2E6B3 90%, transparent 90%); color: inherit; padding: 0 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone">more active users, more paid conversions, and customers who renewed.</mark></p>
+<div style="margin-top: 28px; display: flex; flex-wrap: wrap; gap: 24px 56px; align-items: flex-end; width: 100%; max-width: 760px">
+<p style="margin: 0; text-align: justify"><span style="display: block; font-family: 'Instrument Serif', serif; font-size: 72px; line-height: 1">+20%</span><span style="font-size: 15px; font-style: italic; line-height: 1.5; color: #5E5850">Monthly active users</span></p>
+<p style="margin: 0; text-align: justify"><span style="display: block; font-family: 'Instrument Serif', serif; font-size: 72px; line-height: 1">+5%</span><span style="font-size: 15px; font-style: italic; line-height: 1.5; color: #5E5850">Free-to-paid conversion</span></p>
+<a href="#solution" style="margin-left: auto; min-height: 48px; box-sizing: border-box; padding: 0 24px; display: inline-flex; align-items: center; background: #1A1918; color: #F4EFE6; font-family: 'Public Sans', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none; white-space: nowrap">Skip to the solution <span aria-hidden="true" style="margin-left: 8px">→</span></a>
+</div>
+</div>
+</div>
+</section><section aria-labelledby="h-details" style="flex: 1 1 100%; min-width: 0"><h2 id="h-details" style="margin: 0 0 24px; text-align: left; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(40px, 5vw, 68px); line-height: 1.05">Project Details</h2><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 32px"><div style="padding: 20px 20px 20px 0; border-top: 1px solid rgba(26,25,24,0.3)"><h3 style="margin: 0 0 14px; font-weight: 400"><span style="display: inline-block; padding: 2px 10px; background: #F2E6B3; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 26px; line-height: 1.2">My Role</span></h3><ul style="margin: 0; padding-left: 20px; display: grid; gap: 10px"><li>UI &amp; UX Designer</li><li>UX Researcher</li><li>Graphic Designer</li></ul></div><div style="padding: 20px 20px 20px 0; border-top: 1px solid rgba(26,25,24,0.3)"><h3 style="margin: 0 0 14px; font-weight: 400"><span style="display: inline-block; padding: 2px 10px; background: #F2E6B3; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 26px; line-height: 1.2">Tools</span></h3><ul style="margin: 0; padding-left: 20px; display: grid; gap: 10px"><li>Figma</li><li>Adobe Creative Suite</li><li>Pen &amp; Paper</li></ul></div><div style="padding: 20px 20px 20px 0; border-top: 1px solid rgba(26,25,24,0.3)"><h3 style="margin: 0 0 14px; font-weight: 400"><span style="display: inline-block; padding: 2px 10px; background: #F2E6B3; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 26px; line-height: 1.2">Team</span></h3><ul style="margin: 0; padding-left: 20px; display: grid; gap: 10px"><li>1 Project Manager</li><li>1 UI / UX / Graphic Designer</li><li>2 Front-End Engineers</li><li>2 Back-End Engineers</li><li>2 Machine Learning Engineers (One of two held the VP of Eng. role)</li></ul></div><div style="padding: 20px 20px 20px 0; border-top: 1px solid rgba(26,25,24,0.3)"><h3 style="margin: 0 0 14px; font-weight: 400"><span style="display: inline-block; padding: 2px 10px; background: #F2E6B3; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 26px; line-height: 1.2">Project Timeline</span></h3><ul style="margin: 0; padding-left: 20px; display: grid; gap: 10px"><li>Phase 1<span style="display: block; font-size: 15px; font-style: italic; line-height: 1.5; color: #5E5850">4 Months</span></li><li>Phase 2<span style="display: block; font-size: 15px; font-style: italic; line-height: 1.5; color: #5E5850">4 Months</span></li></ul></div></div></section>
+</section>
+
+
+<!-- TL;DR: taped paper (kept) -->
+
+<!-- 01 INTRODUCTION -->
+<section id="intro" aria-labelledby="h-intro" style="max-width: 1240px; margin: 0 auto; padding: clamp(88px, 11vw, 152px) clamp(20px, 5vw, 56px) 0">
+<div style="text-align: center; margin-bottom: clamp(36px, 5vw, 64px)">
+<p style="margin: 0 0 8px; font-family: 'Public Sans', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.22em; color: #5E5850">(01)</p>
+<h2 id="h-intro" style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(48px, 6vw, 84px); line-height: 1">Introduction</h2>
+</div>
+<div style="max-width: 1000px; margin: 0 auto; column-width: 340px; column-gap: 56px">
+<p style="margin: 0; text-align: justify"><mark style="background: linear-gradient(transparent 14%, #F2E6B3 14%, #F2E6B3 90%, transparent 90%); color: inherit; padding: 0 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone">Cortex is an AI-driven SaaS platform.</mark> It helps creatives build a stronger online presence across every major social platform: Instagram, Facebook, X/Twitter, TikTok, YouTube, LinkedIn and Pinterest. <mark style="background: linear-gradient(transparent 14%, #F2E6B3 14%, #F2E6B3 90%, transparent 90%); color: inherit; padding: 0 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone">It gives you a large analysis report on how your social media posts compare to your competitors’ posts.</mark></p>
+<p style="margin: 16px 0 0; text-align: justify"><mark style="background: linear-gradient(transparent 14%, #F2E6B3 14%, #F2E6B3 90%, transparent 90%); color: inherit; padding: 0 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone">I reimagined these data-heavy reports as a recommendation-based experience that gives users actionable insights.</mark> Users get a high-level view of what’s working and what’s not, plus ideas for changing their posts to increase engagement, without having to dig into the data.</p>
+<p style="margin: 16px 0 0; text-align: justify">Before this, reports let customers compare their content against chosen competitors and the industry as a whole, showing what was trending and what caught their audience’s eye.</p>
+</div>
+
+<div style="margin-top: clamp(48px, 6vw, 80px); display: flex; flex-wrap: wrap; gap: clamp(32px, 5vw, 64px); align-items: center">
+<figure style="flex: 1 1 520px; min-width: 0; margin: 0"><img src="images/analysis-collage.png" alt="Cortex report screens around an analyzed Instagram post, with tags on the sunglasses, colors, bag emoji and #style hashtag" style="width: 100%; height: auto; display: block"><figcaption style="margin-top: 12px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px"><span style="font-family: 'Public Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #5E5850">Summary</span><span style="font-size: 15px; font-style: italic; line-height: 1.5; color: #5E5850">What Cortex looked at, and where it showed up</span></figcaption></figure>
+<div style="flex: 0 1 280px; min-width: 240px">
+<p style="margin: 0 0 18px; display: flex; align-items: center; gap: 10px; font-family: 'Public Sans', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #1A1918">Every post was analyzed for</p>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column">
+<li style="padding: 14px 0 16px; border-top: 1px solid rgba(26,25,24,0.3); display: flex; align-items: center; justify-content: space-between; gap: 16px"><span style="display: block"><span style="display: block; font-family: 'Public Sans', sans-serif; font-size: 12px; font-weight: 600; color: #5E5850">01/05</span><span style="display: block; margin-top: 8px; font-family: 'Instrument Serif', serif; font-size: 26px; line-height: 1.2">Image elements</span></span><img src="images/icon-glasses.png" alt="Example: sunglasses detected in a photo" style="height: 30px; width: auto; max-width: 120px; flex-shrink: 0"></li>
+<li style="padding: 14px 0 16px; border-top: 1px solid rgba(26,25,24,0.3); display: flex; align-items: center; justify-content: space-between; gap: 16px"><span style="display: block"><span style="display: block; font-family: 'Public Sans', sans-serif; font-size: 12px; font-weight: 600; color: #5E5850">02/05</span><span style="display: block; margin-top: 8px; font-family: 'Instrument Serif', serif; font-size: 26px; line-height: 1.2">Colors</span></span><img src="images/tag-color.png" alt="Example: the color #f5ca64" style="height: 30px; width: auto; max-width: 120px; flex-shrink: 0"></li>
+<li style="padding: 14px 0 16px; border-top: 1px solid rgba(26,25,24,0.3); display: flex; align-items: center; justify-content: space-between; gap: 16px"><span style="display: block"><span style="display: block; font-family: 'Public Sans', sans-serif; font-size: 12px; font-weight: 600; color: #5E5850">03/05</span><span style="display: block; margin-top: 8px; font-family: 'Instrument Serif', serif; font-size: 26px; line-height: 1.2">Words &amp; emojis</span></span><img src="images/tag-emoji.png" alt="Example: a bag emoji" style="height: 32px; width: auto; max-width: 120px; flex-shrink: 0"></li>
+<li style="padding: 14px 0 16px; border-top: 1px solid rgba(26,25,24,0.3); display: flex; align-items: center; justify-content: space-between; gap: 16px"><span style="display: block"><span style="display: block; font-family: 'Public Sans', sans-serif; font-size: 12px; font-weight: 600; color: #5E5850">04/05</span><span style="display: block; margin-top: 8px; font-family: 'Instrument Serif', serif; font-size: 26px; line-height: 1.2">Hashtags</span></span><img src="images/tag-hashtag.png" alt="Example: the hashtag #style" style="height: 24px; width: auto; max-width: 120px; flex-shrink: 0"></li>
+<li style="padding: 14px 0 16px; border-top: 1px solid rgba(26,25,24,0.3); border-bottom: 1px solid rgba(26,25,24,0.3); display: flex; align-items: center; justify-content: space-between; gap: 16px"><span style="display: block"><span style="display: block; font-family: 'Public Sans', sans-serif; font-size: 12px; font-weight: 600; color: #5E5850">05/05</span><span style="display: block; margin-top: 8px; font-family: 'Instrument Serif', serif; font-size: 26px; line-height: 1.2">Aspect ratio</span></span><img src="images/icon-aspect.png" alt="Aspect ratio icon" style="height: 28px; width: auto; max-width: 120px; flex-shrink: 0"></li>
+</ol>
+</div>
+</div>
+
+
+
+</section>
+
+
+
+
+
+
+<section id="problem" aria-labelledby="h-problem" style="max-width: 1240px; margin: 0 auto; padding: clamp(88px, 11vw, 152px) clamp(20px, 5vw, 56px) 0; display: flex; flex-direction: column; align-items: center">
+<div style="text-align: center; margin-bottom: clamp(36px, 5vw, 64px)">
+<p style="margin: 0 0 8px; font-family: 'Public Sans', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.22em; color: #5E5850">(02)</p>
+<h2 id="h-problem" style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(48px, 6vw, 84px); line-height: 1">The problem</h2>
+</div>
+<div style="max-width: 1000px; margin: 0 auto; column-width: 340px; column-gap: 56px; display: flex">
+<p style="margin: 0; text-align: justify"><mark style="background: linear-gradient(transparent 14%, #F2E6B3 14%, #F2E6B3 90%, transparent 90%); color: inherit; padding: 0 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone">We gave them too much data!</mark> Cortex’s reports often contained hundreds, sometimes even thousands, of insights, each with more layers of supporting data. <mark style="background: linear-gradient(transparent 14%, #F2E6B3 14%, #F2E6B3 90%, transparent 90%); color: inherit; padding: 0 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone">This volume overwhelmed users and made it difficult for them to identify which insights would positively influence their work.</mark></p>
+<p style="margin: 16px 0 0; text-align: justify">The lack of clarity led to frustration, increased churn, and a diminished sense of the product’s value, and it slowed overall product growth. Users needed a faster, more intuitive way to see which insights mattered most and how to apply them to their social content to grow audience engagement.</p>
+</div>
+<figure style="margin: clamp(48px, 6vw, 80px) 0 0; max-width: 1000px"><img src="images/report-pile.png" alt="A pile of Cortex report screens: charts, maps, tables and image grids" style="width: 100%; height: auto; display: block"><figcaption style="margin-top: 12px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px"><span style="font-family: 'Public Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #5E5850">Problem</span><span style="font-size: 15px; font-style: italic; line-height: 1.5; color: #5E5850">Hundreds of insights, with more data behind every one</span></figcaption></figure>
+</section>
+
+<!-- PULL QUOTE: soft mauve band -->
+<section aria-label="Key question" style="margin-top: clamp(88px, 11vw, 152px)">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 56px)"><p style="margin: 0; max-width: 21em; font-family: 'Instrument Serif', serif; font-size: clamp(32px, 4vw, 52px); line-height: 1.15; text-align: center"><span style="color: rgb(107, 58, 30)">We asked:</span>&nbsp;What good is all this data <br>if no one knows what to do with it?</p></div>
+</section>
+
+<!-- 03 DISCOVERY -->
+<section id="discovery" aria-labelledby="h-disc" style="max-width: 1240px; margin: 0 auto; padding: clamp(88px, 11vw, 152px) clamp(20px, 5vw, 56px) 0">
+<div style="text-align: center; margin-bottom: clamp(36px, 5vw, 64px)">
+<p style="margin: 0 0 8px; font-family: 'Public Sans', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.22em; color: #5E5850">(03)</p>
+<h2 id="h-disc" style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(48px, 6vw, 84px); line-height: 1">Discovery</h2>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: clamp(36px, 5vw, 72px); align-items: flex-start">
+<div style="flex: 1 1 420px; min-width: 0">
+<h3 style="margin: 0 0 14px; font-family: 'Instrument Serif', serif; font-weight: 400; font-style: normal; font-size: 36px; line-height: 1.1">User testing &amp; interviews</h3>
+<p style="margin: 0; text-align: justify">I conducted user testing and interviews with a mix of cold and existing users. Of the 9 participants, most rarely went beyond top-level data and looked for faster ways to understand insights.</p>
+<p style="margin: 16px 0 0; text-align: justify">Existing users walked us through their own accounts; cold users, sourced from UserInterviews.com, got a test account. I asked about their roles, then gave them small tasks and asked them to think aloud. Scheduling across time zones and tight incentive budgets made recruiting tricky; in the end, 9 people volunteered their time or accepted a small incentive. Afterwards, I compiled everything into an empathy map to look for patterns.</p>
+<p style="margin: 22px 0 0; display: flex; align-items: center; gap: 10px; font-family: 'Public Sans', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #1A1918">9 participants · 30–60 min · Zoom · Regular + admin users</p>
+</div>
+<div style="flex: 1 1 420px; min-width: 0">
+<figure style="margin: 0"><img src="images/interview.jpg" alt="Zoom interview with a participant walking through a Cortex report" style="width: 100%; height: auto; display: block"><p style="margin: 12px 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px"><span style="font-family: 'Public Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #5E5850">Session</span><span style="font-size: 15px; font-style: italic; line-height: 1.5; color: #5E5850">Think-aloud</span></p></figure>
+
+</div>
+</div>
+
+<figure style="margin: clamp(56px, 7vw, 96px) 0 0"><img src="images/empathy-map.png" alt="Empathy map of color-coded sticky notes in four quadrants: says, thinks, does, feels" style="width: 100%; height: auto; display: block"><p style="margin: 12px 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px"><span style="font-family: 'Public Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #5E5850">Subject</span><span style="font-size: 15px; font-style: italic; line-height: 1.5; color: #5E5850">Says · thinks · does · feels</span></p></figure>
+
+<div style="margin-top: clamp(56px, 7vw, 96px); display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); border-top: 1px solid rgba(26,25,24,0.25); border-bottom: 1px solid rgba(26,25,24,0.25); text-align: left">
+<div style="padding: 32px 16px"><p style="margin: 0; font-family: 'Instrument Serif', serif; font-size: 72px; line-height: 1">6/9</p><p style="margin: 6px 0 0; font-style: italic; color: #5E5850"><mark style="background: linear-gradient(transparent 14%, #F2E6B3 14%, #F2E6B3 90%, transparent 90%); color: inherit; padding: 0 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone">Found a steep learning curve to using Cortex and understanding the data</mark></p></div>
+<div style="padding: 32px 16px"><p style="margin: 0; font-family: 'Instrument Serif', serif; font-size: 72px; line-height: 1">5/9</p><p style="margin: 6px 0 0; font-style: italic; color: #5E5850"><mark style="background: linear-gradient(transparent 14%, #F2E6B3 14%, #F2E6B3 90%, transparent 90%); color: inherit; padding: 0 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone">Needed help finding data within a report, and said going through every insight took too much time</mark></p></div>
+<div style="padding: 32px 16px"><p style="margin: 0; font-family: 'Instrument Serif', serif; font-size: 72px; line-height: 1">7/9</p><p style="margin: 6px 0 0; font-style: italic; color: #5E5850"><mark style="background: linear-gradient(transparent 14%, #F2E6B3 14%, #F2E6B3 90%, transparent 90%); color: inherit; padding: 0 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone">Didn’t know how to use the data to positively influence their work</mark></p></div>
+</div>
+
+</section>
+<section aria-label="Discovery, continued" style="max-width: 1240px; margin: 0 auto; padding: clamp(64px, 8vw, 112px) clamp(20px, 5vw, 56px) 0">
+<div style="margin-top: clamp(64px, 8vw, 112px)">
+<div style="max-width: 640px; margin-bottom: 28px">
+<h3 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(40px, 5vw, 68px); line-height: 1.05">What we <em style="font-weight: 400; font-style: normal">found</em></h3>
+<p style="margin: 14px 0 0; font-style: italic; color: #5E5850">More than half stayed on the top level of a report. Most said it was too time-consuming to go through each insight, and that they’d have to do their own analysis to figure out what to change, which is exactly what we didn’t want.</p>
+</div>
+<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 36px">
+<li style="padding: 14px 0 0; border-top: 1px solid rgba(26,25,24,0.3)"><span style="display: block; font-family: 'Public Sans', sans-serif; font-size: 12px; font-weight: 600; color: #5E5850">01/03</span><p style="margin: 8px 0 0; text-align: justify">Participants wouldn't go deeper than the top level of a report to find what they needed.</p></li>
+<li style="padding: 14px 0 0; border-top: 1px solid rgba(26,25,24,0.3)"><span style="display: block; font-family: 'Public Sans', sans-serif; font-size: 12px; font-weight: 600; color: #5E5850">02/03</span><p style="margin: 8px 0 0; text-align: justify">They looked for easier ways in: high-level summaries, search, tooltips, sort and filter, and better navigation, most of which were missing.</p></li>
+<li style="padding: 14px 0 0; border-top: 1px solid rgba(26,25,24,0.3)"><span style="display: block; font-family: 'Public Sans', sans-serif; font-size: 12px; font-weight: 600; color: #5E5850">03/03</span><p style="margin: 8px 0 0; text-align: justify">They wanted to know how to use the data to increase engagement without combing through every insight themselves.</p></li>
+</ol>
+</div>
+
+<figure style="margin: clamp(56px, 7vw, 96px) auto 0; max-width: 820px; text-align: center">
+<blockquote style="margin: 0; font-family: 'Instrument Serif', serif; font-style: italic; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.15">“I feel like I’m wasting my time trying to figure out what this data is trying to tell me.”</blockquote>
+<figcaption style="margin-top: 16px; font-family: 'Public Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #5E5850">Cortex customer · user interview</figcaption>
+</figure>
+
+<div style="margin-top: clamp(64px, 8vw, 112px)">
+<h3 style="margin: 0 0 24px; text-align: left; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(40px, 5vw, 68px); line-height: 1.05">Needs</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0 32px"><div style="padding: 20px 20px 20px 0; border-style: solid; border-color: rgba(26,25,24,0.3); border-top-width: 1px; border-right-width: 0px; border-bottom-width: 0px; border-left-width: 0px"><h3 style="margin: 0 0 14px"><span style="display: inline-block; padding: 2px 10px; background: #F2E6B3; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 26px; line-height: 1.2">User Needs</span></h3><ul style="margin: 0; padding-left: 20px; display: grid; gap: 10px"><li>A high-level summary of the data in a simple, easy-to-understand format</li><li>A way to use this data to positively impact their audience engagement</li></ul></div><div style="padding: 20px 20px 20px 0; border-style: solid; border-color: rgba(26,25,24,0.3); border-top-width: 1px; border-right-width: 0px; border-bottom-width: 0px; border-left-width: 0px"><h3 style="margin: 0 0 14px"><span style="display: inline-block; padding: 2px 10px; background: #F2E6B3; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 26px; line-height: 1.2">Cortex Needs</span></h3><ul style="margin: 0; padding-left: 20px; display: grid; gap: 10px"><li>Reduce churn and increase customer retention</li><li>Increase contract acquisition and renewal</li><li>Create a sticking point that keeps paying users renewing, once we pinned down why churn was rising</li></ul></div></div>
+</div>
+</section>
+
+<!-- CHALLENGES (between Discovery and Solutions) -->
+<section id="challenges" aria-labelledby="h-chal" style="max-width: 1240px; margin: 0 auto; padding: clamp(88px, 11vw, 152px) clamp(20px, 5vw, 56px) 0">
+<div style="text-align: center; margin-bottom: clamp(36px, 5vw, 56px)">
+<h2 id="h-chal" style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(48px, 6vw, 84px); line-height: 1">Challenges</h2>
+<p style="margin: 18px auto 0; max-width: 560px; font-style: italic; color: #5E5850">The constraints we designed around, from research through launch.</p>
+</div>
+<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px 36px"><li style="padding: 14px 0 0; border-top: 1px solid rgba(26,25,24,0.3)"><span style="display: block; font-family: 'Public Sans', sans-serif; font-size: 12px; font-weight: 600; color: #5E5850">01/04</span><h3 style="margin: 8px 0 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 26px; line-height: 1.2">No budget for incentives</h3><p style="margin: 8px 0 0">We had little to no money to pay interview participants. Existing customers volunteered their time, and cold users from UserInterviews.com accepted a small incentive.</p></li><li style="padding: 14px 0 0; border-top: 1px solid rgba(26,25,24,0.3)"><span style="display: block; font-family: 'Public Sans', sans-serif; font-size: 12px; font-weight: 600; color: #5E5850">02/04</span><h3 style="margin: 8px 0 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 26px; line-height: 1.2">Customers across time zones</h3><p style="margin: 8px 0 0">Many existing customers were outside our time zone, so interviews were scheduled around them, and our engineers worked asynchronously too.</p></li><li style="padding: 14px 0 0; border-top: 1px solid rgba(26,25,24,0.3)"><span style="display: block; font-family: 'Public Sans', sans-serif; font-size: 12px; font-weight: 600; color: #5E5850">03/04</span><h3 style="margin: 8px 0 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 26px; line-height: 1.2">A small team, few resources</h3><p style="margin: 8px 0 0">Anything that needed constant upkeep, like report walkthroughs or tutorial videos, wasn’t realistic for a team our size.</p></li><li style="padding: 14px 0 0; border-top: 1px solid rgba(26,25,24,0.3)"><span style="display: block; font-family: 'Public Sans', sans-serif; font-size: 12px; font-weight: 600; color: #5E5850">04/04</span><h3 style="margin: 8px 0 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 26px; line-height: 1.2">An early-stage product that kept changing</h3><p style="margin: 8px 0 0">The UI changed often, so the solution had to ship fast as an MVP and hold up as the product evolved.</p></li></ol>
+</section>
+
+
+
+
+
+
+<section id="solution" aria-labelledby="h-sol" style="max-width: 1240px; margin: 0 auto; padding: clamp(72px, 9vw, 120px) clamp(20px, 5vw, 56px) 0">
+<div style="text-align: center; margin-bottom: clamp(36px, 5vw, 64px)">
+<p style="margin: 0 0 8px; font-family: 'Public Sans', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.22em; color: #5E5850">(04)</p>
+<h2 id="h-sol" style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(48px, 6vw, 84px); line-height: 1">Solutions</h2>
+<p style="margin: 18px auto 0; max-width: 508px; text-align: justify">Our users needed a simple, easy way to understand their data and get ideas for how to use it. <mark style="background: linear-gradient(transparent 14%, #F2E6B3 14%, #F2E6B3 90%, transparent 90%); color: inherit; padding: 0 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone">Our chosen solution is a feature called “Recommendations.”</mark></p>
+<p style="margin: 12px auto 0; max-width: 508px; text-align: justify">Recommendations gives data-backed, actionable insights. It’s resource-intensive to build, but it needs minimal upkeep and supports product–market fit. Here are the four directions we weighed.</p>
+<p style="margin: 12px auto 0; max-width: 508px; text-align: justify">With such a small team and few resources, anything that needed constant upkeep was hard to justify, which ruled out two of the four early.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 48px 40px">
+<article style="height: 100%; transform: rotate(-1.5deg); box-shadow: 0px 0px 8px 2px #00000033; position: relative"><span aria-hidden="true" style="position: absolute; top: -14px; left: 28%; width: 110px; height: 28px; background: rgba(242,222,151,0.9); transform: rotate(-6deg); z-index: 2"></span><div style="background: #FFFFFF; padding: 12px; height: 100%; box-sizing: border-box"><div style="border: 1px solid #1A1918; padding: 22px 22px 0; height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px"><p style="margin: 0; font-family: 'Newsreader', serif; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase">OPTION 1</p>
+<img src="images/idea-walkthrough.png" alt="Wireframe sketch of a report walkthrough: a new-report popup, a step-by-step guide and a sequence of screens" style="width: 100%; height: auto; display: block">
+
+<h3 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 26px; line-height: 1.2">Report walkthroughs</h3>
+<p style="margin: 0"><strong style="font-weight: 500">Pro:</strong>&nbsp;Users get a solid grasp of their data with first-hand use cases.</p>
+<p style="margin: 10px 0 0; font-size: 15px; font-style: italic; line-height: 1.5; color: #5E5850">We already did this on calls outside the software, but scheduling walkthroughs for every new report wasn’t feasible.</p>
+<p style="margin: 0"><strong style="font-weight: 500">Con:</strong>&nbsp;Huge time and upkeep; updated daily or weekly; not scalable.</p>
+<div style="margin-top: auto"><div style="display: flex; flex-wrap: wrap; border-top: 1px solid #1A1918; margin-top: 14px"><p style="flex: 1 1 220px; margin: 0; padding: 12px 0 8px 14px; border-left: 1px solid #1A1918; font-family: 'Newsreader', serif; font-style: italic; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase">Not pursued<br><br></p></div></div></div></div></article>
+<article style="height: 100%; transform: rotate(1deg); box-shadow: 0px 0px 8px 2px #00000033; position: relative"><span aria-hidden="true" style="position: absolute; top: -14px; left: 40%; width: 110px; height: 28px; background: rgba(242,222,151,0.9); transform: rotate(4deg); z-index: 2"></span><div style="background: #FFFFFF; padding: 12px; height: 100%; box-sizing: border-box"><div style="border: 1px solid #1A1918; padding: 22px 22px 0; height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px"><p style="margin: 0; font-family: 'Newsreader', serif; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase">OPTION 2</p>
+<img src="images/idea-tooltips.png" alt="Tooltip mockup explaining what Engagement and Change measure" style="width: 100%; height: auto; display: block">
+
+<h3 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 26px; line-height: 1.2">Tooltips, context, sort / filter / search</h3>
+<p style="margin: 0"><strong style="font-weight: 500">Pro:</strong>&nbsp;Better understanding, faster to find data, little upkeep.</p>
+<p style="margin: 0"><strong style="font-weight: 500">Con:</strong>&nbsp;A large effort to comb, write and QA every data point.</p>
+<p style="margin: 10px 0 0; font-size: 15px; font-style: italic; line-height: 1.5; color: #5E5850">Later releases added more ways to cut the data, like audience demographics by gender, location and age range.</p>
+<div style="margin-top: auto"><div style="display: flex; flex-wrap: wrap; border-top: 1px solid #1A1918; margin-top: 14px"><p style="flex: 1 1 220px; margin: 0; padding: 12px 0 8px 14px; border-left: 1px solid #1A1918; font-family: 'Newsreader', serif; font-style: italic; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase">SHIPPED GRADUALLY OVER TIME</p></div></div></div></div></article><article style="height: 100%; transform: rotate(-1deg); box-shadow: 0px 0px 8px 2px #00000033; position: relative"><span aria-hidden="true" style="position: absolute; top: -14px; left: 36%; width: 110px; height: 28px; background: rgba(242,222,151,0.9); transform: rotate(-3deg); z-index: 2"></span><div style="background: #FFFFFF; padding: 12px; height: 100%; box-sizing: border-box"><div style="border: 1px solid #1A1918; padding: 22px 22px 0; height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px"><p style="margin: 0; font-family: 'Newsreader', serif; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase">OPTION 3</p>
+<img src="images/idea-recommendation.png" alt="Recommendation mockup: a dog photo with one heart, an arrow, then a cat photo with three hearts, reading &quot;Swapping out Dogs with Cats could increase your engagement by 27%!&quot;" style="width: 100%; height: auto; display: block">
+
+
+<h3 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 26px; line-height: 1.2">Recommendations</h3>
+<p style="margin: 0"><strong style="font-weight: 500">Pro:</strong>&nbsp;Direct, actionable examples; runs itself once built; scalable.</p>
+<p style="margin: 0"><strong style="font-weight: 500">Con:</strong>&nbsp;A large upfront build.</p>
+<p style="margin: 10px 0 0; font-size: 15px; font-style: italic; line-height: 1.5; color: #5E5850">Suggestions are backed by real data from the analyzed accounts and name specific adjustments to make.</p>
+<div style="margin-top: auto"><div style="display: flex; flex-wrap: wrap; border-top: 1px solid #1A1918; margin-top: 14px"><p style="flex: 1 1 220px; margin: 0; padding: 12px 0 8px 14px; border-left: 1px solid #1A1918; font-family: 'Newsreader', serif; font-style: italic; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase">PATH TO PRODUCT MARKET FIT &amp; A STICKY FEATURE</p></div></div></div></div></article>
+<article style="height: 100%; transform: rotate(1.5deg); box-shadow: 0px 0px 8px 2px #00000033; position: relative"><span aria-hidden="true" style="position: absolute; top: -14px; left: 32%; width: 110px; height: 28px; background: rgba(242,222,151,0.9); transform: rotate(5deg); z-index: 2"></span><div style="background: #FFFFFF; padding: 12px; height: 100%; box-sizing: border-box; position: relative"><div style="border: 1px solid #1A1918; padding: 22px 22px 0; height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px"><p style="margin: 0; font-family: 'Newsreader', serif; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase">OPTION 4</p>
+<img src="images/idea-tutorial.png" alt="Mockup of a tutorial video popup over the Recently Viewed reports page" style="width: 100%; height: auto; display: block">
+
+<h3 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 26px; line-height: 1.2">Tutorial videos</h3>
+<p style="margin: 0"><strong style="font-weight: 500">Pro:</strong>&nbsp;Teaches the software and how to interpret the data.</p>
+<p style="margin: 0"><strong style="font-weight: 500">Con:</strong>&nbsp;Re-shot every time the UI changed; not scalable for an early startup.</p>
+<p style="margin: 10px 0 0; font-size: 15px; font-style: italic; line-height: 1.5; color: #5E5850">It would have given support a help and learning section to point users to.</p>
+<div style="margin-top: auto"><div style="display: flex; flex-wrap: wrap; border-top: 1px solid #1A1918; margin-top: 14px"><p style="flex: 1 1 220px; margin: 0; padding: 12px 0 8px 14px; border-left: 1px solid #1A1918; font-family: 'Newsreader', serif; font-style: italic; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase">Not pursued<br><br></p></div></div></div></div></article>
+
+</div>
+
+</section>
+
+<!-- PHASE 1 -->
+<section aria-labelledby="h-p1" style="max-width: 1240px; margin: 0 auto; padding: clamp(88px, 11vw, 152px) clamp(20px, 5vw, 56px) 0">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; padding-bottom: 16px; border-bottom: 1px solid #1A1918">
+<h2 id="h-p1" style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(40px, 5vw, 68px); line-height: 1.05">Phase 1: <em>The MVP</em></h2>
+<p style="margin: 0; font-family: 'Public Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: #5E5850">Recommendations</p>
+</div>
+
+<div style="margin-top: clamp(40px, 5vw, 64px); display: flex; flex-wrap: wrap; gap: clamp(36px, 5vw, 72px); align-items: center">
+<div style="flex: 1 1 400px; min-width: 0">
+<h3 style="margin: 0 0 14px; font-family: 'Instrument Serif', serif; font-weight: 400; font-style: normal; font-size: 36px; line-height: 1.1">How it works</h3>
+<p style="margin: 0; text-align: justify">An admin picks a recommendation type: <em>image elements, colors, aspect ratios, hashtags, emojis</em> or <em>keywords</em>. The algorithm groups matching insights, pairs a lower-scoring one from your posts with a higher-scoring one from a competitor, and automatically drafts a recommendation with a placeholder message.</p>
+<p style="margin: 16px 0 0; text-align: justify">Say it chose animals: <mark style="background: linear-gradient(transparent 14%, #F2E6B3 14%, #F2E6B3 90%, transparent 90%); color: inherit; padding: 0 2px">swapping dogs for cats could raise engagement by 27%.</mark></p>
+</div>
+<figure style="flex: 1 1 440px; min-width: 0; margin: 0"><img src="images/idea-recommendation-framed.png" alt="Recommendation card: swapping out dogs with cats could increase your engagement by 27%" style="width: 100%; height: auto; display: block"><p style="margin: 12px 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px"><span style="font-family: 'Public Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #5E5850">Swap</span><span style="font-size: 15px; font-style: italic; line-height: 1.5; color: #5E5850">Dogs → cats</span></p><figcaption style="margin-top: 10px; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px"><span style="font-size: 15px; font-style: italic; line-height: 1.5; color: #5E5850">One recommendation, backed by real engagement data.</span><span style="display: flex; align-items: flex-start; gap: 2px; flex-shrink: 0"><span style="font-family: 'Caveat', cursive; font-weight: 700; font-size: 24px; line-height: 1.05; color: #6B3A1E; transform: rotate(-4deg); text-align: right; padding-top: 16px">Team cats,<br>apparently</span><svg aria-hidden="true" width="52" height="52" viewBox="0 0 56 54" fill="none" stroke="#6B3A1E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 48 C 22 50, 30 40, 24 32 C 18 24, 10 32, 18 38 C 28 44, 44 28, 48 6"></path><path d="M41 12 L48 5 L52 14"></path></svg></span></figcaption></figure>
+</div>
+
+<div style="margin-top: clamp(56px, 7vw, 96px); max-width: 760px">
+<h3 style="margin: 0 0 14px; font-family: 'Instrument Serif', serif; font-weight: 400; font-style: normal; font-size: 36px; line-height: 1.1">Scoping the MVP</h3>
+<p style="margin: 0; text-align: justify">We focused on getting something released fast. I identified the data points used for swaps and worked out how they'd display. The MVP needed three workflows, <strong style="font-weight: 500">two admin flows and one user view</strong>, plus an email to bring users back.</p>
+</div>
+
+<!-- Admin view -->
+<div style="margin-top: clamp(48px, 6vw, 80px); display: flex; flex-wrap: wrap; gap: clamp(32px, 5vw, 64px); align-items: center">
+<figure style="flex: 2 1 520px; min-width: 0; margin: 0"><img src="images/admin-recommendations.jpg" alt="Admin view listing recommendations with edit and delete actions" style="width: 100%; height: auto; display: block"><p style="margin: 12px 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px"><span style="font-family: 'Public Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #5E5850">Workflow 1</span><span style="font-size: 15px; font-style: italic; line-height: 1.5; color: #5E5850">Admin view</span></p></figure>
+<div style="flex: 1 1 280px; min-width: 0">
+<p style="margin: 0 0 8px; display: flex; align-items: center; gap: 10px; font-family: 'Public Sans', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #1A1918">Workflow 1</p>
+<h4 style="margin: 0 0 10px; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 36px; line-height: 1.1">Admin view &amp; actions</h4>
+<p style="margin: 0; text-align: justify">Admins can edit, delete and create recommendations, then publish them to a customer's account.</p>
+</div>
+</div>
+
+<!-- Creation flow -->
+<div style="margin-top: clamp(56px, 7vw, 96px)">
+<p style="margin: 0 0 8px; display: flex; align-items: center; gap: 10px; font-family: 'Public Sans', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #1A1918">Workflow 2</p>
+<h4 style="margin: 0 0 24px; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 36px; line-height: 1.1">Creating a recommendation</h4>
+<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px 40px">
+<li style="padding: 20px 0; border-top: 1px solid rgba(26,25,24,0.2)"><span style="display: inline-block; margin-bottom: 12px; padding: 2px 10px; background: rgb(242, 230, 179); font-family: &quot;Instrument Serif&quot;, serif; font-size: 26px; line-height: 1.2">Step 01</span><strong style="font-weight: 500">&nbsp; Select a type</strong><br>Defines which insight category appears in the flow.<figure style="margin: 16px 0 0"><img src="images/flow-type.jpg" alt="Step 1: selecting a recommendation type" style="width: 100%; height: auto; display: block"></figure></li>
+<li style="padding: 20px 0; border-top: 1px solid rgba(26,25,24,0.2)"><span style="display: inline-block; margin-bottom: 12px; padding: 2px 10px; background: rgb(242, 230, 179); font-family: &quot;Instrument Serif&quot;, serif; font-size: 26px; line-height: 1.2">Step 02</span><strong style="font-weight: 500">&nbsp; Select insight #1</strong><br>The one to replace, with a lower engagement score.<figure style="margin: 16px 0 0"><img src="images/flow-choose-insight-1.png" alt="Step 2: choosing insight 1, the lower-engagement insight (Dogs, −2%)" style="width: 100%; height: auto; display: block"></figure></li>
+<li style="padding: 20px 0; border-top: 1px solid rgba(26,25,24,0.2)"><span style="display: inline-block; margin-bottom: 12px; padding: 2px 10px; background: rgb(242, 230, 179); font-family: &quot;Instrument Serif&quot;, serif; font-size: 26px; line-height: 1.2">Step 03</span><strong style="font-weight: 500">&nbsp; Select insight #2</strong><br>The one to use instead, with a higher score.<figure style="margin: 16px 0 0"><img src="images/flow-choose-insight-2.png" alt="Step 3: choosing insight 2, the higher-engagement insight (Cats, 25%), with Dogs shown as insight 1" style="width: 100%; height: auto; display: block"></figure></li>
+<li style="padding: 20px 0; border-top: 1px solid rgba(26,25,24,0.2)"><span style="display: inline-block; margin-bottom: 12px; padding: 2px 10px; background: rgb(242, 230, 179); font-family: &quot;Instrument Serif&quot;, serif; font-size: 26px; line-height: 1.2">Step 04</span><strong style="font-weight: 500">&nbsp; Write a message</strong><br>An action the user can take to lift engagement.<figure style="margin: 16px 0 0"><img src="images/flow-edit.jpg" alt="Step 4: writing the recommendation message" style="width: 100%; height: auto; display: block"><figcaption style="margin-top: 8px; font-size: 15px; font-style: italic; line-height: 1.5; color: #5E5850">In phase 1, a Cortex employee wrote every message by hand, a temporary pain we planned to fix in phase 2. Once saved, an admin publishes it to the customer’s account.</figcaption></figure></li>
+</ol>
+</div>
+
+<!-- User view + email -->
+<div style="margin-top: clamp(56px, 7vw, 96px); display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: clamp(32px, 4vw, 56px)">
+<div>
+<p style="margin: 0 0 8px; display: flex; align-items: center; gap: 10px; font-family: 'Public Sans', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #1A1918">Workflow 3</p>
+<h4 style="margin: 0 0 10px; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 36px; line-height: 1.1">User view</h4>
+<p style="margin: 0 0 20px; text-align: justify">Customers see the new recommendation alongside others, right inside their report.</p>
+<figure style="margin: 0"><img src="images/user-recommendations.jpg" alt="User view of recommendations inside a report" style="width: 100%; height: auto; display: block"><p style="margin: 12px 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px"><span style="font-family: 'Public Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #5E5850">Workflow 3</span><span style="font-size: 15px; font-style: italic; line-height: 1.5; color: #5E5850">User view</span></p></figure>
+</div>
+<div>
+<p style="margin: 0 0 8px; display: flex; align-items: center; gap: 10px; font-family: 'Public Sans', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #1A1918">Re-engagement</p>
+<h4 style="margin: 0 0 10px; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 36px; line-height: 1.1">Email notifications</h4>
+<p style="margin: 0 0 20px; text-align: justify">A quick glance at one recommendation, a personal note inviting them to see more, and a one-click login button.</p>
+<figure style="margin: 0"><div style="aspect-ratio: 4 / 3; overflow: hidden; display: flex; align-items: center; justify-content: center"><img src="images/email.jpg" alt="Email template showing a new recommendation and a login button" style="width: 100%; height: 100%; object-fit: cover; object-position: top; display: block"></div><p style="margin: 12px 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px"><span style="font-family: 'Public Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #5E5850">Re-engage</span><span style="font-size: 15px; font-style: italic; line-height: 1.5; color: #5E5850">Email</span></p></figure>
+</div>
+</div>
+</section>
+
+<!-- PHASE 2 -->
+<section aria-labelledby="h-p2" style="max-width: 1240px; margin: 0 auto; padding: clamp(88px, 11vw, 152px) clamp(20px, 5vw, 56px) 0">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; padding-bottom: 16px; border-bottom: 1px solid #1A1918">
+<h2 id="h-p2" style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(40px, 5vw, 68px); line-height: 1.05">Phase 2: <em>For internal users</em></h2>
+<p style="margin: 0; font-family: 'Public Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: #5E5850">Optimizing the MVP</p>
+</div>
+<p style="margin: clamp(32px, 4vw, 48px) 0 0; font-family: 'Instrument Serif', serif; font-size: clamp(32px, 4vw, 52px); line-height: 1.15; text-align: center; width: 1240px"><span style="color: rgb(107, 58, 30)">The MVP had people excited about Cortex again,</span> <br>but our internal teams had two pain points to iron out.</p>
+
+<div style="margin-top: clamp(40px, 5vw, 64px); display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: clamp(32px, 4vw, 56px)">
+<div>
+<p style="margin: 0 0 6px; font-size: 15px; font-style: italic; line-height: 1.5; color: #5E5850">Problem: every message was written or edited by hand.</p>
+<h3 style="margin: 0 0 10px; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 36px; line-height: 1.1">Merge fields</h3>
+<p style="margin: 0 0 20px; text-align: justify">Clickable key points (insight names, engagement scores, the change between them, the report name) drop straight into the message. No digging for data, no math, and editing time dropped significantly.</p>
+<figure style="margin: 0"><img src="images/merge-fields.jpg" alt="Message editor with clickable merge fields" style="width: 100%; height: auto; display: block"><p style="margin: 12px 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px"><span style="font-family: 'Public Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #5E5850">Fix</span><span style="font-size: 15px; font-style: italic; line-height: 1.5; color: #5E5850">Merge fields</span></p></figure>
+</div>
+<div>
+<p style="margin: 0 0 6px; font-size: 15px; font-style: italic; line-height: 1.5; color: #5E5850">Problem: AI can be funky and get things wrong.</p>
+<h3 style="margin: 0 0 10px; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 36px; line-height: 1.1">Hidden by default</h3>
+<p style="margin: 0 0 20px; text-align: justify">Auto-generated recommendations stay hidden until support or an admin reviews them and toggles them visible, so fewer errors reach customers. Together, the two changes sped up our internal process and put more accurate data in users’ hands.</p>
+<figure style="margin: 0"><img src="images/hidden-recommendation.jpg" alt="A recommendation marked Hidden with a visibility toggle" style="width: 100%; height: auto; display: block"><p style="margin: 12px 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px"><span style="font-family: 'Public Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #5E5850">Fix</span><span style="font-size: 15px; font-style: italic; line-height: 1.5; color: #5E5850">Hidden by default</span></p></figure>
+</div>
+</div>
+</section>
+
+
+
+
+
+
+<section id="outcomes" aria-labelledby="h-out" style="margin-top: clamp(24px, 3vw, 40px)">
+<div style="max-width: 1240px; margin: 0 auto; padding: clamp(72px, 9vw, 128px) clamp(20px, 5vw, 56px)">
+<div style="text-align: center; margin-bottom: clamp(36px, 5vw, 64px)">
+<p style="margin: 0 0 8px; font-family: 'Public Sans', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.22em; color: #5E5850">(05)</p>
+<h2 id="h-out" style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(48px, 6vw, 84px); line-height: 1">Outcomes</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px"><div style="border-top: 1px solid rgba(26,25,24,0.3); padding-top: 18px; display: flex; flex-direction: column; gap: 12px; height: 100%; box-sizing: border-box"><p style="margin: 8px 0 0; flex: 1; display: flex; align-items: center; justify-content: center; font-family: 'Instrument Serif', serif; font-size: 72px; line-height: 1">+20%</p><p style="margin: 12px 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; justify-content: center"><span style="font-family: 'Public Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #5E5850">Metric</span><span style="font-size: 15px; font-style: italic; line-height: 1.5; color: #5E5850"><mark style="background: linear-gradient(transparent 14%, #F2E6B3 14%, #F2E6B3 90%, transparent 90%); color: inherit; padding: 0 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone">Increase in monthly active users</mark></span></p></div><div style="border-top: 1px solid rgba(26,25,24,0.3); padding-top: 18px; display: flex; flex-direction: column; gap: 12px; height: 100%; box-sizing: border-box"><p style="margin: 8px 0 0; flex: 1; display: flex; align-items: center; justify-content: center; font-family: 'Instrument Serif', serif; font-size: 72px; line-height: 1">+5%</p><p style="margin: 12px 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; justify-content: center"><span style="font-family: 'Public Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #5E5850">Metric</span><span style="font-size: 15px; font-style: italic; line-height: 1.5; color: #5E5850"><mark style="background: linear-gradient(transparent 14%, #F2E6B3 14%, #F2E6B3 90%, transparent 90%); color: inherit; padding: 0 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone">Increase in free-to-paid conversion</mark></span></p></div><div style="border-top: 1px solid rgba(26,25,24,0.3); padding-top: 18px; display: flex; flex-direction: column; gap: 12px; height: 100%; box-sizing: border-box"><p style="margin: 8px 0 0; flex: 1; display: flex; align-items: center; justify-content: center; font-family: 'Instrument Serif', serif; font-style: italic; font-size: 72px; line-height: 1; text-align: left">Higher</p><p style="margin: 12px 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; justify-content: center"><span style="font-family: 'Public Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #5E5850">Metric</span><span style="font-size: 15px; font-style: italic; line-height: 1.5; color: #5E5850"><mark style="background: linear-gradient(transparent 14%, #F2E6B3 14%, #F2E6B3 90%, transparent 90%); color: inherit; padding: 0 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone">Increased user satisfaction</mark></span></p></div></div>
+<figure style="margin: clamp(48px, 6vw, 80px) 0 0; max-width: 900px; display: flex; flex-direction: column; align-items: flex-start; width: 1240px; margin-left: auto; margin-right: auto"><img src="images/before-after.png" alt="Before and after: a dense Image Elements details table becomes a Recommendations page of simple swaps with engagement lifts" style="width: 100%; height: auto; display: block"><figcaption style="margin-top: 12px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px"><span style="font-family: 'Public Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #5E5850">Outcome</span><span style="font-size: 15px; font-style: italic; line-height: 1.5; color: #5E5850">From a table of details to a page of next steps</span></figcaption></figure>
+<div style="max-width: 1000px; margin: clamp(40px, 5vw, 64px) auto 0; column-width: 340px; column-gap: 56px">
+<p style="margin: 0; text-align: justify"><mark style="background: linear-gradient(transparent 14%, #F2E6B3 14%, #F2E6B3 90%, transparent 90%); color: inherit; padding: 0 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone">Cortex saw an increase in customer retention and onboarding of new customers.</mark> These new customers had fewer questions about the data and how to fit it into their workflows.</p>
+<p style="margin: 16px 0 0; text-align: justify">We turned a mass of information into something simple customers could use to quickly find actionable changes for their posts. With a clear sense of how to use the data to lift audience engagement, paying customers were more willing to renew their contracts, and more users were regularly coming back to the software.</p>
+</div>
+</div>
+</section>
+
+<!-- REFLECTION -->
+<section aria-labelledby="h-learn" style="max-width: 1240px; margin: 0 auto; padding: clamp(88px, 11vw, 152px) clamp(20px, 5vw, 56px) 0">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: clamp(40px, 6vw, 96px)">
+<div>
+<h2 id="h-learn" style="margin: 0 0 20px; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(40px, 5vw, 68px); line-height: 1.05">What I <em>learned</em></h2>
+<ol style="margin: 0; padding: 0; list-style: none">
+<li style="display: flex; gap: 18px; padding: 16px 0; border-top: 1px solid rgba(26,25,24,0.2); align-items: flex-start"><span style="display: inline-flex; gap: 8px; align-items: center; min-height: 0px; padding: 10px 0px; box-sizing: border-box; color: rgb(26, 25, 24); padding-top: 0px; padding-bottom: 0px; line-height: 0; height: 31px"><span style="font-family: &quot;Public Sans&quot;, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; color: rgb(94, 88, 80)">01</span></span><span>How to work asynchronously across time zones with our engineers.</span></li>
+<li style="display: flex; gap: 18px; padding: 16px 0; border-top: 1px solid rgba(26,25,24,0.2); align-items: flex-start"><span style="display: inline-flex; gap: 8px; align-items: center; min-height: 0px; padding: 10px 0px; box-sizing: border-box; color: rgb(26, 25, 24); padding-top: 0px; padding-bottom: 0px; line-height: 0; height: 31px"><span style="font-family: &quot;Public Sans&quot;, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; color: rgb(94, 88, 80)">02</span></span><span>To get feedback from a variety of people during design, not after, so I could take constructive criticism and pivot before getting too far in.</span></li>
+<li style="display: flex; gap: 18px; padding: 16px 0; border-top: 1px solid rgba(26,25,24,0.2)"><span style="display: inline-flex; gap: 8px; align-items: center; min-height: 0px; padding: 10px 0px; box-sizing: border-box; color: rgb(26, 25, 24); padding-top: 0px; padding-bottom: 0px; line-height: 0; height: 31px"><span style="font-family: &quot;Public Sans&quot;, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; color: rgb(94, 88, 80)">03</span></span><span>My first time leading UX research this large: to trust my skills and keep asking “why” until I reached what users really need.</span></li>
+<li style="display: flex; gap: 18px; padding: 16px 0; border-top: 1px solid rgba(26,25,24,0.2); align-items: flex-start"><span style="display: inline-flex; gap: 8px; align-items: center; min-height: 0px; padding: 10px 0px; box-sizing: border-box; color: rgb(26, 25, 24); padding-top: 0px; padding-bottom: 0px; line-height: 0; height: 31px"><span style="font-family: &quot;Public Sans&quot;, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; color: rgb(94, 88, 80)">04</span></span><span>To be confident that my work can positively shape the whole experience.</span></li>
+<li style="display: flex; gap: 18px; padding: 16px 0; border-top: 1px solid rgba(26,25,24,0.2); border-bottom: 1px solid rgba(26,25,24,0.2); align-items: flex-start"><span style="display: inline-flex; gap: 8px; align-items: center; min-height: 0px; padding: 0px; box-sizing: border-box; color: rgb(26, 25, 24); line-height: 0; height: 31px"><span style="font-family: &quot;Public Sans&quot;, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; color: rgb(94, 88, 80)">05</span></span><span>To advocate for how the team works, not just what we build. Project information was scattered across 5 separate tools, so I proposed one handoff doc per project, and it became the team’s single source of truth.</span></li>
+</ol>
+</div>
+<div>
+<h2 style="margin: 0 0 20px; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(40px, 5vw, 68px); line-height: 1.05">With more <em>time</em></h2>
+<ol style="margin: 0; padding: 0; list-style: none">
+<li style="display: flex; gap: 18px; padding: 16px 0; border-top: 1px solid rgba(26,25,24,0.2); align-items: flex-start"><span style="display: inline-flex; gap: 8px; align-items: center; min-height: 0px; padding: 10px 0px; box-sizing: border-box; color: rgb(26, 25, 24); padding-top: 0px; padding-bottom: 0px; line-height: 0; height: 31px"><span style="font-family: &quot;Public Sans&quot;, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; color: rgb(94, 88, 80)">01</span></span><span>Bring engineers, executives and sales in earlier. Much of my work was done independently, with their feedback near the end.</span></li>
+<li style="display: flex; gap: 18px; padding: 16px 0; border-top: 1px solid rgba(26,25,24,0.2); align-items: flex-start"><span style="display: inline-flex; gap: 8px; align-items: center; min-height: 0px; padding: 10px 0px; box-sizing: border-box; color: rgb(26, 25, 24); padding-top: 0px; padding-bottom: 0px; line-height: 0; height: 31px"><span style="font-family: &quot;Public Sans&quot;, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; color: rgb(94, 88, 80)">02</span></span><span>Revisit and validate the designs after some time to make sure they still met user and Cortex needs.</span></li>
+<li style="display: flex; gap: 18px; padding: 16px 0; border-top: 1px solid rgba(26,25,24,0.2); border-bottom: 1px solid rgba(26,25,24,0.2); align-items: flex-start"><span style="display: inline-flex; gap: 8px; align-items: center; min-height: 0px; padding: 10px 0px; box-sizing: border-box; color: rgb(26, 25, 24); padding-top: 0px; padding-bottom: 0px; line-height: 0; height: 31px"><span style="font-family: &quot;Public Sans&quot;, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; color: rgb(94, 88, 80)">03</span></span><span>Push for a mobile app from the start. I think it would have driven more use and traction; it was in progress, but never the priority.</span></li>
+</ol>
+
+</div>
+</div>
+
+
+</section>
+
+<!-- NEXT + FOOTER -->
+<section aria-label="Next case study" style="max-width: 1240px; margin: 0 auto; padding: clamp(88px, 11vw, 152px) clamp(20px, 5vw, 56px) clamp(72px, 9vw, 120px)">
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch; border-top: 1px solid #1A1918; padding-top: 28px">
+<div style="flex: 1 1 300px; min-width: 0">
+<p style="margin: 0 0 8px; display: flex; align-items: center; gap: 10px; font-family: 'Public Sans', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #1A1918"><span aria-hidden="true" style="width: 14px; height: 1px; background: #1A1918"></span>Up next</p>
+<p style="margin: 0; font-family: 'Instrument Serif', serif; font-size: clamp(40px, 5vw, 68px); line-height: 1.05">More <em>work</em></p>
+<a href="index.html" style="margin-top: 20px; min-height: 44px; display: inline-flex; align-items: center; font-family: 'Public Sans', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #1A1918; text-decoration: underline; text-underline-offset: 5px">Back to all work</a>
+</div>
+
+</div>
+<p style="margin: 64px 0 0; display: flex; justify-content: flex-start; align-items: flex-end; gap: 4px; font-family: 'Caveat', cursive; font-size: 30px">Thanks for reading :)<svg aria-hidden="true" width="70" height="34" viewBox="0 0 70 34" fill="none" stroke="#4A4541" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="2 5"><path d="M2 30 C 16 34, 22 14, 34 18 C 46 22, 40 6, 66 4"></path></svg><img src="images/doodle-bee.png" alt="" style="width: 40px; height: auto; transform: rotate(12deg) translateY(-14px)"></p>
+</section>
+
+</main>
+</div>
+<script src="js/site.js" defer></script>
+</body>
+</html>

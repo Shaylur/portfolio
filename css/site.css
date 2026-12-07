@@ -1,0 +1,88 @@
+/* Shayla Merrill — portfolio. Most styling lives inline in the HTML (exported
+   from the design); this file holds the shared and responsive rules. */
+
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #F1ECE2; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* anchors land below the sticky case-study bar */
+[id] { scroll-margin-top: 150px; }
+
+a:focus-visible, button:focus-visible {
+  outline: 2px solid #6B3A1E;
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute; left: 12px; top: -60px; z-index: 100;
+  padding: 10px 16px; background: #1A1918; color: #F4EFE6;
+  font: 600 13px 'Public Sans', sans-serif; text-decoration: none;
+}
+.skip-link:focus { top: 12px; }
+
+/* ---------- home: mini case study tabs ---------- */
+.card-panel { display: contents; }
+.card-panel[hidden] { display: none !important; }
+.card-tab {
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 44px; padding: 0 2px; margin-bottom: -3px;
+  border: 0; border-bottom: 2px solid transparent;
+  background: transparent; cursor: pointer; color: #5E5850;
+}
+.card-tab[aria-pressed="true"] { border-bottom-color: #6B3A1E; color: #1A1918; }
+.card-tab:hover { color: #1A1918; }
+.card-tab-num { font: 600 11px 'Public Sans', sans-serif; letter-spacing: 0.1em; }
+.card-tab-label { font-family: 'Instrument Serif', serif; font-size: 21px; line-height: 1.2; }
+
+/* ---------- phone menu ---------- */
+.menu-toggle {
+  display: none; width: 44px; height: 44px; padding: 0; border: 0;
+  background: transparent; color: #1A1918; cursor: pointer;
+  align-items: center; justify-content: center;
+}
+.menu-toggle .i-close { display: none; }
+.menu-toggle[aria-expanded="true"] .i-open { display: none; }
+.menu-toggle[aria-expanded="true"] .i-close { display: inline; }
+
+@media (max-width: 760px) {
+  .menu-toggle { display: inline-flex; }
+  .site-nav {
+    display: none !important;
+    flex-basis: 100%; flex-direction: column; align-items: stretch !important;
+    margin: 0 !important;
+  }
+  .site-nav.open { display: flex !important; }
+  .site-nav a {
+    margin-left: 0 !important; padding: 0 !important;
+    width: auto !important; justify-content: flex-start !important;
+    min-height: 48px; border-top: 1px solid rgba(26,25,24,0.15);
+  }
+
+  /* home card: let it grow instead of a fixed height */
+  .mini-card { height: auto !important; }
+  .mini-card .card-panel > div { gap: 24px !important; }
+  .mini-card .card-panel > div > div {
+    height: auto !important; min-height: 0 !important;
+    align-items: flex-end !important;
+  }
+  .mini-card .card-panel > div > div > *,
+  .mini-card .card-panel h4,
+  .mini-card .card-panel p,
+  .mini-card .card-panel ul { width: 100% !important; }
+  .mini-card .card-panel img { margin-bottom: 0 !important; max-width: 100% !important; width: 100% !important; }
+  .mini-card ol[aria-label="Chapters"] { justify-content: flex-start !important; gap: 0 18px !important; }
+
+  /* case study: chapter links scroll sideways instead of stacking */
+  .cs-toc { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .cs-toc ol { flex-wrap: nowrap !important; gap: 0 22px !important; }
+  .cs-toc li { flex: none; }
+  [id] { scroll-margin-top: 170px; }
+
+  /* a few blocks were given fixed desktop widths */
+  .case-study main * { max-width: 100%; box-sizing: border-box; }
+  [style*=" width: 1240px"]:not([style^="max-width"]) { width: 100% !important; box-sizing: border-box; }
+
+  /* long justified text reads poorly on narrow screens */
+  p[style*="text-align: justify"] { text-align: left !important; width: 100% !important; }
+}
