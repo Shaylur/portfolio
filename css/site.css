@@ -35,6 +35,33 @@ a:focus-visible, button:focus-visible {
 .card-tab-num { font: 600 11px 'Public Sans', sans-serif; letter-spacing: 0.1em; }
 .card-tab-label { font-family: 'Instrument Serif', serif; font-size: 21px; line-height: 1.2; }
 
+/* ---------- hover highlights (yellow marker, as in the case study) ---------- */
+.hl, .card-tab-label {
+  padding: 0 2px;
+  background-image: linear-gradient(transparent 14%, #F2E6B3 14%, #F2E6B3 90%, transparent 90%);
+  background-repeat: no-repeat; background-position: left center;
+  background-size: 0% 100%; transition: background-size .3s ease;
+}
+a:hover .hl, a:focus-visible .hl,
+.card-tab:hover .card-tab-label, .card-tab:focus-visible .card-tab-label,
+.card-tab[aria-pressed="true"] .card-tab-label { background-size: 100% 100%; }
+.icon-hl, .menu-toggle { transition: background-color .2s ease; }
+.icon-hl:hover, .icon-hl:focus-visible,
+.menu-toggle:hover, .menu-toggle:focus-visible { background-color: #F2E6B3 !important; }
+
+/* "Full case study →": only the words are underlined; arrow slides on hover */
+.cta { transition: color .15s ease; text-decoration: none !important; }
+.cta .hl { text-decoration: underline; text-underline-offset: 5px; }
+.cta:hover, .cta:focus-visible { color: #3E200F !important; }
+.cta:hover .hl, .cta:focus-visible .hl { text-decoration-thickness: 2px; }
+.cta:active { transform: translateY(1px); }
+.cta .cta-arrow { display: inline-block; transition: transform .2s ease; }
+.cta:hover .cta-arrow { transform: translateX(5px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hl, .card-tab-label, .icon-hl, .menu-toggle, .cta, .cta .cta-arrow { transition: none; }
+}
+
 /* ---------- phone menu ---------- */
 .menu-toggle {
   display: none; width: 44px; height: 44px; padding: 0; border: 0;
