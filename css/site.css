@@ -2,8 +2,11 @@
    from the design); this file holds the shared and responsive rules. */
 
 html { scroll-behavior: smooth; }
-body { margin: 0; background: #F1ECE2; -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: #F1ECE2; -webkit-font-smoothing: antialiased; overflow-x: clip; }
 img { max-width: 100%; }
+
+/* titles */
+h3, h4 { letter-spacing: 0.2px !important; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 /* anchors land below the sticky case-study bar */
@@ -79,10 +82,18 @@ a:hover .hl, a:focus-visible .hl,
   .mini-card .card-panel > div > div:first-child { justify-content: center !important; align-items: center !important; }
   .mini-card .card-panel > div > div:last-child { padding-bottom: clamp(28px, 4vw, 48px) !important; }
   .mini-card .card-panel > div > div > * { width: 100% !important; max-width: 100% !important; }
+  /* title page: just the image and description (no eyebrow or repeated title) */
+  .mini-card .card-panel[data-panel="Title"] > div > div:last-child > p:first-child,
+  .mini-card .card-panel[data-panel="Title"] > div > div:last-child > h4 { display: none !important; }
   .mini-card .card-panel img {
     width: auto !important; max-width: 100% !important; max-height: 440px !important; height: auto !important;
     margin: 0 auto !important; object-fit: contain !important; flex-shrink: 1 !important;
   }
+}
+
+/* a few blocks were given fixed desktop widths: let them shrink on tablet and phone */
+@media (max-width: 1024px) {
+  [style*=" width: 1240px"], [style^="width: 1240px"] { width: 100% !important; box-sizing: border-box; }
 }
 
 /* ---------- phone menu ---------- */
