@@ -62,6 +62,29 @@ a:hover .hl, a:focus-visible .hl,
   .hl, .card-tab-label, .icon-hl, .menu-toggle, .cta, .cta .cta-arrow { transition: none; }
 }
 
+/* ---------- home cards: tablet and below ---------- */
+/* no tabs: just the eyebrow, title, button and the title page;
+   image and text stack so they never overlap */
+@media (max-width: 1024px) {
+  .mini-card { height: auto !important; }
+  .mini-card ol[aria-label="Chapters"],
+  .mini-card div:has(> ol[aria-label="Chapters"]) { display: none !important; }
+  .mini-card > div > div:first-child { padding-bottom: 16px !important; }
+  .mini-card .card-panel > div { flex-direction: column !important; flex-wrap: nowrap !important; gap: 28px !important; overflow: visible !important; }
+  .mini-card .card-panel > div > div {
+    flex: 0 0 auto !important; width: 100% !important; height: auto !important; min-height: 0 !important;
+    align-self: stretch !important; align-items: flex-start !important; justify-content: flex-start !important;
+    padding-top: 0 !important; padding-bottom: 0 !important; overflow: visible !important;
+  }
+  .mini-card .card-panel > div > div:first-child { justify-content: center !important; align-items: center !important; }
+  .mini-card .card-panel > div > div:last-child { padding-bottom: clamp(28px, 4vw, 48px) !important; }
+  .mini-card .card-panel > div > div > * { width: 100% !important; max-width: 100% !important; }
+  .mini-card .card-panel img {
+    width: auto !important; max-width: 100% !important; max-height: 440px !important; height: auto !important;
+    margin: 0 auto !important; object-fit: contain !important; flex-shrink: 1 !important;
+  }
+}
+
 /* ---------- phone menu ---------- */
 .menu-toggle {
   display: none; width: 44px; height: 44px; padding: 0; border: 0;

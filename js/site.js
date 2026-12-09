@@ -10,15 +10,25 @@
   });
 })();
 
-// Home page mini case study tabs
+// Home page mini case study tabs (each card has its own tabs)
 (function () {
-  var tabs = document.querySelectorAll('.card-tab');
-  var panels = document.querySelectorAll('.card-panel');
-  tabs.forEach(function (tab) {
-    tab.addEventListener('click', function () {
-      var name = tab.getAttribute('data-tab');
-      tabs.forEach(function (t) { t.setAttribute('aria-pressed', t === tab ? 'true' : 'false'); });
+  var cards = document.querySelectorAll('.mini-card');
+  cards.forEach(function (card) {
+    var tabs = card.querySelectorAll('.card-tab');
+    var panels = card.querySelectorAll('.card-panel');
+    function show(name) {
+      tabs.forEach(function (t) { t.setAttribute('aria-pressed', t.getAttribute('data-tab') === name ? 'true' : 'false'); });
       panels.forEach(function (p) { p.hidden = p.getAttribute('data-panel') !== name; });
+    }
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () { show(tab.getAttribute('data-tab')); });
     });
+    // tablet and below: no tabs, only the title page
+    if (window.matchMedia) {
+      var mq = window.matchMedia('(max-width: 1024px)');
+      var reset = function () { if (mq.matches) show('Title'); };
+      reset();
+      if (mq.addEventListener) mq.addEventListener('change', reset);
+    }
   });
 })();
