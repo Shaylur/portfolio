@@ -7,7 +7,7 @@ No build step. Edit the HTML, commit, and GitHub Pages republishes.
 - `js/site.js`: phone menu and home-page case study tabs
 - `images/`: all images
 
-**To do:** add your resume as `resume.pdf` in this folder (the Resume link points to it).
+**To do:** the Resume, LinkedIn and Email links are placeholders (`#resume`, `#linkedin`, `#email`) for now. Swap in the real links in `index.html` and `cortex.html` when ready.
 
 ## Publish on GitHub Pages
 1. Push this folder to a public repository.
